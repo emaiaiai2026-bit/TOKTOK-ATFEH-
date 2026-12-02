@@ -10,6 +10,7 @@ Static HTML pages + Supabase (auth, Postgres, edge functions). No build step, no
 - `supabase/migrations/` real migrations. `supabase/rebuild/` full from-scratch schema (partly reconstructed, see its README).
 - `supabase/functions/` sources of the three live edge functions: `notify-drivers`, `notify-user-push`, `notify-customer` (copied from the live project on 2026-12-02; the live project is the source of truth). Do not run `supabase functions deploy` from here before comparing both the code and the `verify_jwt` setting with the live function.
 - Live `verify_jwt` ("Verify JWT with legacy secret" in the Supabase dashboard, read on 2026-12-02): `notify-customer` ON, `notify-drivers` OFF, `notify-user-push` ON. `supabase/config.toml` sets `verify_jwt = false` for `notify-user-push` only, which does not match the live state. A deploy from this repo would therefore change `notify-user-push` from ON to OFF, and `notify-drivers` from OFF to ON (the CLI default when config.toml has no entry).
+- `supabase/migrations_pending/` SQL moved here from `preview/` (`202611220001_*`). It is outside the official migration order. Whether it has been applied to the live database has not been verified yet. `supabase/rebuild/build.sh` reads it from here.
 - `_archive/2026-12-cleanup/` old page copies moved out of the way (list in `MOVED.txt`). Not served.
 - Repo-root `index.html` / `rider-v25.html` are redirect stubs to the live site (GitHub Pages also serves the root).
 
