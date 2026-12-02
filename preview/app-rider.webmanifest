@@ -2,7 +2,7 @@
   "name": "توكتوك",
   "short_name": "توكتوك",
   "description": "اطلب خدمتك لحد باب بيتك",
-  "start_url": "rider-v16.html",
+  "start_url": "rider-unified.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

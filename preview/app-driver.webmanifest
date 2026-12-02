@@ -2,7 +2,7 @@
   "name": "توكتوك سواق",
   "short_name": "توكتوك سواق",
   "description": "اطلب خدمتك لحد باب بيتك",
-  "start_url": "driver-v13.html",
+  "start_url": "driver-v22.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
