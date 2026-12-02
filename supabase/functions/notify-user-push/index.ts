@@ -7,6 +7,15 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+// المفتاح السري الجديد (sb_secret) لو موجود، وإلا المفتاح القديم كاحتياطي
+function secretKey(): string | undefined {
+  try {
+    const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+    if (keys && typeof keys.default === "string" && keys.default) return keys.default;
+  } catch (_) { /* نكمل للمفتاح القديم */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? undefined;
+}
+
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -17,7 +26,7 @@ Deno.serve(async (request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const serviceKey = secretKey();
   const vapidPublic = Deno.env.get("VAPID_PUBLIC_KEY");
   const vapidPrivate = Deno.env.get("VAPID_PRIVATE_KEY");
   const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@khadamatna.app";
@@ -54,7 +63,7 @@ Deno.serve(async (request) => {
       await webpush.sendNotification({
         endpoint: sub.endpoint,
         keys: { p256dh: sub.p256dh, auth: sub.auth_key },
-      }, message, { TTL: 60 * 60 * 24 });
+      }, message, { TTL: 60 * 60 * 24, urgency: "high" });
       sent++;
     } catch (err: any) {
       if (err?.statusCode === 404 || err?.statusCode === 410) {
